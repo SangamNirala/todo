@@ -2,7 +2,6 @@ import React, { useState } from 'react';
 import { Card } from "@/components/ui/card";
 import { Badge } from "@/components/ui/badge";
 import { CalendarDays, CheckCircle2, Circle } from "lucide-react";
-import Header from './Header';
 import AddTodo from './AddTodo';
 import TaskList from './TaskList';
 import FilterBar from './FilterBar';
