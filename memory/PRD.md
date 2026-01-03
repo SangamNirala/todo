@@ -17,6 +17,11 @@ A modern, minimalist, and responsive Todo List application built with React, Tai
   - Shadcn UI (Components)
   - Sonner (Toast notifications)
 
+  - **AI Chatbot**: 
+    - Floating action button in bottom-right.
+    - Context-aware answers using Gemini 1.5 Flash.
+    - "Ask about page content" functionality.
+
 ## Design System
 - **Colors**: HSL-based tokens. Primary is Vivid Violet (`262 83% 58%`).
 - **Typography**: Inter font.
