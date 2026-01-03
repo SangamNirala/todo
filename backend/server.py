@@ -80,6 +80,56 @@ async def get_status_checks():
     
     return status_checks
 
+@api_router.post("/chat", response_model=ChatResponse)
+async def chat(request: ChatRequest):
+    """
+    Chat endpoint that uses Emergent LLM integration
+    This solves CORS issues by making the API call server-side
+    """
+    try:
+        from emergentintegrations.llm.chat import LlmChat, UserMessage
+        
+        # Get the Emergent LLM key from environment
+        emergent_llm_key = os.environ.get('EMERGENT_LLM_KEY')
+        
+        if not emergent_llm_key:
+            raise HTTPException(status_code=500, detail="Emergent LLM key not configured")
+        
+        # Construct the context-aware prompt
+        system_prompt = f"""You are a helpful AI assistant embedded in a Todo List application. 
+The user is asking a question about the current page content or general help.
+
+CURRENT PAGE CONTENT:
+\"\"\"
+{request.pageContent[:20000]} 
+\"\"\"
+
+Instructions:
+- Answer the user's question based on the page content above.
+- If the user asks about tasks, reference the specific tasks visible in the content.
+- Be concise and helpful.
+- Format your response with simple text, using bullet points if necessary.
+"""
+        
+        # Initialize the chat with Emergent LLM
+        chat = LlmChat(
+            api_key=emergent_llm_key,
+            session_id="todo-chat",  # Could be made dynamic per user
+            system_message=system_prompt
+        ).with_model("openai", "gpt-4o-mini")
+        
+        # Create user message
+        user_message = UserMessage(text=request.message)
+        
+        # Send message and get response
+        response_text = await chat.send_message(user_message)
+        
+        return ChatResponse(response=response_text)
+                
+    except Exception as e:
+        logger.error(f"Error in chat endpoint: {str(e)}")
+        raise HTTPException(status_code=500, detail=f"Internal server error: {str(e)}")
+
 # Include the router in the main app
 app.include_router(api_router)
 
