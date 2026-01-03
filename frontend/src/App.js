@@ -2,6 +2,7 @@ import React, { useState, useEffect } from "react";
 import { BrowserRouter, Routes, Route } from "react-router-dom";
 import { Toaster } from "@/components/ui/sonner";
 import TodoApp from "@/components/todo/TodoApp";
+import ChatBot from "@/components/chat/ChatBot";
 
 function App() {
   return (
@@ -11,6 +12,7 @@ function App() {
           <Route path="/" element={<TodoApp />} />
         </Routes>
       </BrowserRouter>
+      <ChatBot />
       <Toaster position="bottom-center" />
     </div>
   );
