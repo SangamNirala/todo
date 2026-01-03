@@ -180,6 +180,18 @@ frontend:
           agent: "testing"
           comment: "✅ PASSED: Trash icon appears on hover. Clicking delete button removes task from list. Toast notification shows 'Task deleted'. Task count updates correctly."
 
+  - task: "AI Chatbot Functionality"
+    implemented: true
+    working: "NA"
+    file: "/app/frontend/src/components/chat/ChatBot.jsx"
+    stuck_count: 0
+    priority: "high"
+    needs_retesting: true
+    status_history:
+        - working: "NA"
+          agent: "testing"
+          comment: "Need to test chatbot toggle button (sparkles icon), chat window opening, message sending, AI response with task information, and chat window closing"
+
 metadata:
   created_by: "testing_agent"
   version: "1.0"
