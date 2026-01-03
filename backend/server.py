@@ -39,6 +39,18 @@ class StatusCheck(BaseModel):
 class StatusCheckCreate(BaseModel):
     client_name: str
 
+class ChatMessage(BaseModel):
+    role: str
+    text: str
+
+class ChatRequest(BaseModel):
+    message: str
+    pageContent: str = ""
+    history: List[ChatMessage] = []
+
+class ChatResponse(BaseModel):
+    response: str
+
 # Add your routes to the router instead of directly to app
 @api_router.get("/")
 async def root():
