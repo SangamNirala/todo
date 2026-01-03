@@ -83,7 +83,7 @@ export default function ChatBot() {
                 <h3 className="font-semibold text-sm">AI Assistant</h3>
                 <p className="text-[10px] opacity-80 flex items-center gap-1">
                   <span className="w-1.5 h-1.5 bg-green-400 rounded-full animate-pulse"/> 
-                  Powered by Gemini
+                  Powered by Emergent AI
                 </p>
               </div>
             </div>
